@@ -19,15 +19,35 @@ type PingResult struct {
 
 }
 
+var hosts []string = []string{"1.1.1.1", "8.8.8.8", "8.8.4.4", "1.0.0.1", "9.9.9.9", "149.112.112.112", "208.67.222.222", "64.6.64.6", "8.26.56.26", "4.2.2.2"}
+
 func main() {
 	pings := pflag.IntP("count", "c", 2, "Packets count (e.g.: 4 will send 4 packets to each host)")
 	verboseMode := pflag.BoolP("verbose", "v", false, "Verbose mode (extra things in your screen, just for pros)")
+	_hostsCount := pflag.IntP("hosts-count", "H", 5, "How many hosts to ping (max 10)")
 	pflag.Parse()
 
 	pingCount := *pings
 	verbose := *verboseMode
+	hostsCount := *_hostsCount
 
-	var hosts []string = []string{"1.1.1.1", "8.8.8.8", "8.8.4.4", "1.0.0.1", "9.9.9.9", "208.67.222.222"}
+	if hostsCount == 0 {
+		fmt.Fprintln(os.Stderr, "hosts-count can't be zero (0). Aborting...")
+		os.Exit(1)
+
+	}
+
+	if pingCount == 0 {
+		fmt.Fprintln(os.Stderr, "count can't be zero (0). Aborting...")
+		os.Exit(1)
+
+	}
+
+	if hostsCount > len(hosts) {
+		fmt.Fprintf(os.Stderr, "hosts-count can't be higher than %d (0). Aborting...\n", len(hosts))
+		os.Exit(1)
+		
+	}
 
 	fmt.Printf("Starting net-test with %d pings-per-host\n\n", pingCount)
 
@@ -38,7 +58,8 @@ func main() {
 	}
 
 	data := PingResult{}
-	for _, host := range hosts {
+	for i := range hostsCount {
+		host := hosts[i]
 		_data := ping(host, pingCount, verbose)
 		data.packetsTrasmitted += _data.packetsTrasmitted
 		data.receivedCount += _data.receivedCount
@@ -56,7 +77,7 @@ func main() {
 		data.packetsTrasmitted, 
 		data.receivedCount, 
 		int(data.lossCount / data.packetsTrasmitted),
-		float64(data.totalTime / float64(pingCount * len(hosts))),
+		float64(data.totalTime / float64(pingCount * hostsCount)),
 		data.totalTime)
 
 }
