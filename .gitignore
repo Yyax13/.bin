@@ -1,0 +1,8 @@
+# Dev things
+*.vscode*
+
+# Bins
+/net-test
+
+# Exceptions
+!/sources*
