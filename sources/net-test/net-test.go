@@ -52,7 +52,7 @@ func main() {
 
 	}
 	
-	fmt.Printf("Packets sent: %d - Packets received: %d - Packet loss: %d%% - Time taken per ping: %.2fms - Total time taken: %.2fms\n\r", 
+	fmt.Printf("Packets sent: %d - Packets received: %d - Packet loss: %d%%\nTime taken per ping: %.2fms - Total time taken: %.2fms\n\r", 
 		data.packetsTrasmitted, 
 		data.receivedCount, 
 		int(data.lossCount / data.packetsTrasmitted),
@@ -147,7 +147,7 @@ func conn(hostIPV4 string, verbose bool) (delay float64, unavaliable bool) {
 	if verbose {
 		fmt.Printf("Successfuly sent <")
 		for i, b := range icmpMessageBytes {
-			if i >= 8 {
+			if i >= 3 {
 				fmt.Print(", ...")
 				break
 
@@ -181,7 +181,7 @@ func conn(hostIPV4 string, verbose bool) (delay float64, unavaliable bool) {
 	if verbose {
 		fmt.Printf("Received <")
 		for i, b := range reply {
-			if i >= 8 {
+			if i >= 3 {
 				fmt.Print(", ...")
 				break
 
