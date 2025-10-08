@@ -77,7 +77,7 @@ func main() {
 		data.packetsTrasmitted, 
 		data.receivedCount, 
 		int(data.lossCount / data.packetsTrasmitted),
-		float64(data.totalTime / float64(pingCount * hostsCount)),
+		float64(data.totalTime / float64(pingCount * hostsCount)) * 100,
 		data.totalTime)
 
 }
